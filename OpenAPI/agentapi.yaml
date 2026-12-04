@@ -5934,6 +5934,290 @@ paths:
                 description: 'If processing catch exception, the status must be reported as ERROR.'
                 enum:
                   - ERROR
+  /partner/v1/win-loss-analysis:
+    get:
+      tags:
+        - Win Loss Analysis Report
+      summary: Win Loss Analysis Report - v1
+      description: Gets the Win Loss Analysis Report data.
+      operationId: WinLossAnalysis_V1_Get
+      consumes: []
+      produces:
+        - application/json
+      parameters:
+        - name: fromDate
+          in: query
+          required: true
+          type: string
+          format: date
+          description: |-
+            From Date for the Report.
+
+            Must be in yyyy-MM-dd format.
+        - name: toDate
+          in: query
+          required: true
+          type: string
+          format: date
+          description: |-
+            To Date for the Report.
+
+            Must be in yyyy-MM-dd format.
+        - name: level
+          in: query
+          type: string
+          enum:
+            - PART
+            - CORP
+            - SMA
+            - MA
+            - AG
+            - PL
+          description: |-
+            Agent Level to be returned.
+
+            If not provided, default will be authenticated user’s level.
+        - name: username
+          in: query
+          type: string
+          description: The username of the account for which to return data.
+        - name: compare
+          in: query
+          type: array
+          collectionFormat: multi
+          items:
+            type: string
+            enum:
+              - LEVEL
+              - SPORT
+              - LIVE
+              - WAGER_TYPE
+              - TIMEFRAME
+              - SOURCE
+          default:
+            - LEVEL
+          description: 'Default: An array containing “LEVEL” only.'
+        - name: timeframe
+          in: query
+          required: false
+          type: string
+          enum:
+            - DAILY
+            - WEEKLY
+            - MONTHLY
+            - QUARTERLY
+            - YEARLY
+          description: |-
+            Only populated if compare = TIMEFRAME
+
+            Default: null if not provided.
+        - name: pageSize
+          in: query
+          description: |-
+            Default: 1,000
+
+            Max Value: 1,000
+          required: false
+          type: integer
+          maximum: 1000
+        - name: fromRecord
+          in: query
+          description: |-
+            Default: 0
+
+            Starting record (inclusive) of the result.
+
+            To fetch next page, value to toRecord+1
+          required: false
+          type: integer
+      responses:
+        '200':
+          description: Returns the Win Loss Analysis Report Data.
+          schema:
+            type: object
+            properties:
+              moreAvailable:
+                type: boolean
+                description: Indicates whether more pages are available.
+              pageSize:
+                type: integer
+                description: The requested page size.
+              fromRecord:
+                type: integer
+                description: Starting record number of the result set.
+              toRecord:
+                type: integer
+                description: Ending record number of the result set.
+              reportDateTime:
+                type: string
+                format: date-time
+                description: Date and time of the response.
+              agents:
+                type: array
+                description: Contains a list of Agents.
+                items:
+                  type: object
+                  properties:
+                    username:
+                      type: string
+                      description: Account username.
+                    nickname:
+                      type: string
+                      description: Account nickname (return null if not set).
+                    name:
+                      type: string
+                      description: Account Name
+                    level:
+                      type: string
+                      enum:
+                        - PART
+                        - CORP
+                        - SMA
+                        - MA
+                        - AG
+                        - PL
+                      description: Agent Level.
+                    timeframe:
+                      type: string
+                      example: 04/10/2026
+                      description: The specific timeframe bucket represented by the record.
+                    currency:
+                      type: string
+                      description: Account Currency
+                    sport:
+                      type: string
+                      description: Sport
+                    league:
+                      type: string
+                      description: League
+                    live:
+                      type: string
+                      enum:
+                        - ALL
+                        - LIVE
+                        - NON-LIVE
+                      description: Live/Non-Live Status
+                    wagerType:
+                      type: string
+                      enum:
+                        - ALL
+                        - 1X2
+                        - MONEYLINE
+                        - HANDICAP
+                        - OVERUNDER
+                        - HOMETOTAL
+                        - AWAYTOTAL
+                        - MIXPARLAY
+                        - TEASER
+                        - SPECIAL
+                        - MANUAL
+                      description: Wager Type
+                    source:
+                      type: string
+                      enum:
+                        - ALL
+                        - DESKTOP
+                        - MOBILE
+                        - API
+                        - B2BAPI
+                        - SYSTEM
+                        - UNKNOWN
+                      description: Bet Placement Source
+                    totalWager:
+                      type: integer
+                      description: Wager count
+                    turnover:
+                      type: number
+                      format: double
+                      description: Turnover
+                    volume:
+                      type: number
+                      format: double
+                      description: Volume
+                    grossComm:
+                      type: number
+                      format: double
+                      description: Gross Commission
+                    levelComm:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          level:
+                            type: string
+                            enum:
+                              - PART
+                              - CORP
+                              - SMA
+                              - MA
+                              - AG
+                              - PL
+                            description: Account Level
+                          winLoss:
+                            type: number
+                            format: double
+                            description: Win Loss Amount
+                          comm:
+                            type: number
+                            format: double
+                            description: Commission Amount
+                          total:
+                            type: number
+                            format: double
+                            description: Total Amount
+          examples:
+            application/json:
+              moreAvailable: false
+              pageSize: 25
+              fromRecord: 0
+              toRecord: 0
+              agents:
+                - username: CORP001
+                  name: ''
+                  level: CORP
+                  timeframe: ALL
+                  currency: USD
+                  sport: ALL
+                  league: ALL
+                  live: ALL
+                  wagerType: ALL
+                  source: ALL
+                  totalWager: 2
+                  turnover: 45
+                  volume: 41.73
+                  grossComm: 0
+                  levelComm:
+                    - level: PL
+                      winLoss: 1.73
+                      comm: 0
+                      total: 1.73
+                    - level: CORP
+                      winLoss: -0.34
+                      comm: 0
+                      total: -0.34
+        '400':
+          description: BadRequest
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                enum:
+                  - REJECTED
+              rejectCode:
+                type: string
+              errorCode:
+                type: string
+                example: INVALID_REQUEST_DATA
+              code:
+                type: string
+              message:
+                type: string
+          examples:
+            application/json:
+              status: REJECTED
+              rejectCode: PERMISSION_DENIED
+              errorCode: INVALID_REQUEST_DATA
   /partner/v1/create-agent:
     post:
       tags:
@@ -6287,6 +6571,268 @@ paths:
                 type: string
                 example: ERROR
                 description: Unexpected processing failure.
+                enum:
+                  - ERROR
+  /partner/v1/create-member:
+    post:
+      tags:
+        - Create Member
+      summary: Create Member - v1
+      operationId: CreateMember_V1_Set
+      consumes:
+        - application/json
+      produces:
+        - application/json
+      parameters:
+        - in: body
+          name: request
+          description: Create Member.
+          required: true
+          schema:
+            type: object
+            required:
+              - username
+              - password
+            properties:
+              username:
+                type: string
+                example: MEMBER01
+                description: 'Username of the new member. Automatically converted to upper case. Required, error INVALID_USERNAME if blank.'
+              password:
+                type: string
+                example: P@ssw0rd
+                description: 'Password of the new member. Required, error INVALID_PASSWORD if blank.'
+              firstName:
+                type: string
+                maxLength: 100
+                example: John
+                description: 'First name of the new member. Maximum 100 characters, error FIRSTNAME_EXCEED_100_CHAR.'
+              lastName:
+                type: string
+                maxLength: 100
+                example: Doe
+                description: 'Last name of the new member. Maximum 100 characters, error LASTNAME_EXCEED_100_CHAR.'
+              allowPartialTransfer:
+                type: boolean
+                default: true
+                example: true
+                description: Allow partial transfer. Default true.
+              creditGiven:
+                type: number
+                format: double
+                minimum: 0
+                default: 0
+                example: 1000
+                description: Credit given to the new member. Minimum 0. NULL value is ignored and the default 0 is used.
+              commission:
+                type: object
+                required:
+                  - oddsGroup
+                  - inplayOddsGroup
+                  - pregameCommission
+                  - inplayCommission
+                properties:
+                  oddsGroup:
+                    type: string
+                    example: A
+                    description: 'Pregame Odds Group. Required, error INVALID_ODDS_GROUP.'
+                  inplayOddsGroup:
+                    type: string
+                    example: A
+                    description: 'Inplay Odds Group. Required, error INVALID_ODDS_GROUP.'
+                  pregameCommission:
+                    type: number
+                    format: double
+                    minimum: 0
+                    maximum: 5
+                    example: 1.5
+                    description: 'Pregame Commission. From 0 to 5, maximum 2 decimal places, error INVALID_COMMISSION.'
+                  inplayCommission:
+                    type: number
+                    format: double
+                    minimum: 0
+                    maximum: 5
+                    example: 1.5
+                    description: 'Inplay Commission. From 0 to 5, maximum 2 decimal places, error INVALID_COMMISSION.'
+                description: 'Optional : If NULL , default values will be set.'
+              betSetting:
+                type: object
+                required:
+                  - minBet
+                  - maxBet
+                  - maxPerMatch
+                  - inplayMinBet
+                  - inplayMaxBet
+                  - apiMinBet
+                  - apiMaxBet
+                properties:
+                  minBet:
+                    type: number
+                    format: double
+                    minimum: 0
+                    example: 10
+                    description: Pregame Minimum Bet Setting. Minimum 0.
+                  maxBet:
+                    type: number
+                    format: double
+                    minimum: 0
+                    example: 1000
+                    description: Pregame Maximum Bet Setting. Minimum 0.
+                  maxPerMatch:
+                    type: number
+                    format: double
+                    minimum: 0
+                    example: 5000
+                    description: 'Pregame, Inplay, and API Maximum Per Match Bet Setting. Minimum 0.'
+                  inplayMinBet:
+                    type: number
+                    format: double
+                    minimum: 0
+                    example: 10
+                    description: Inplay Minimum Bet Setting. Minimum 0.
+                  inplayMaxBet:
+                    type: number
+                    format: double
+                    minimum: 0
+                    example: 1000
+                    description: Inplay Maximum Bet Setting. Minimum 0.
+                  apiMinBet:
+                    type: number
+                    format: double
+                    minimum: 0
+                    example: 10
+                    description: API Minimum Bet Setting. Minimum 0.
+                  apiMaxBet:
+                    type: number
+                    format: double
+                    minimum: 0
+                    example: 1000
+                    description: API Maximum Bet Setting. Minimum 0.
+                description: 'Optional : If NULL , default values will be set.'
+              positionTaking:
+                type: object
+                required:
+                  - preset
+                properties:
+                  preset:
+                    type: number
+                    format: double
+                    minimum: 0
+                    maximum: 100
+                    example: 50
+                    description: Position Taking preset. From 0 to 100.
+                description: 'Optional : If NULL , default values will be set.'
+            description: ''
+      responses:
+        '200':
+          description: OK
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: SUCCESS
+                description: Status of the response.
+                enum:
+                  - SUCCESS
+            description: ''
+        '400':
+          description: BadRequest
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: REJECTED
+                description: 'If the record fails validation, the status must be reported as REJECTED, the errorCode as INVALID_REQUEST_DATA will be in the response.'
+                enum:
+                  - REJECTED
+              rejectCode:
+                type: string
+                example: INVALID_USERNAME
+                description: |
+                  - INVALID_USERNAME = Username is Invalid   
+                  - INVALID_PASSWORD = Password does not meet Criteria   
+                  - FIRSTNAME_EXCEED_100_CHAR = Firstname exceed 100 characters
+                  - LASTNAME_EXCEED_100_CHAR = Lastname exceed 100 characters
+                  - INVALID_ODDS_GROUP = Odds Group is invalid
+                  - INVALID_COMMISSION = Commission value is invalid
+                  - ACCOUNT_CREATION_LIMIT_REACHED = Account Creation limit reached
+                  - PERMISSION_DENIED = SUB User does not have permission
+                  - CREDIT_EXCEEDS_MEMBER = Credit Given Exceeds Member Max Credit
+                  - SYSTEM_SECURITY_BLOCK_BALANCE = Max Exposure Exceeded
+                  - MIN_BET_EXCEEDS_MAX_BET = Min Bet is greater than Max Bet
+                  - MAX_BET_EXCEEDS_MAX_PER_MATCH = Max Bet is greater than Max Bet Per Match
+                  - INPLAY_MAX_BET_EXCEEDS_MAX_PER_MATCH = Inplay Max Bet must be equal to or less than Max Per Match
+                  - INPLAY_MIN_BET_EXCEEDS_MAX_BET = Inplay Min Bet is greater than Inplay Max Bet
+                  - API_MIN_BET_EXCEEDS_MAX_BET = API Min Bet is greater than API Max Bet
+                  - API_MAX_BET_EXCEEDS_MAX_PER_MATCH = API Max Bet must be equal to or less than Max Per Match
+                  - MIN_BET_LESS_THAN_UPLINE = Min Bet is less than Upline Min Bet
+                  - MAX_BET_EXCEEDS_UPLINE = Max Bet is greater than Upline Max Bet
+                  - MAX_PER_MATCH_EXCEEDS_UPLINE = Max Per Match is greater than Upline Max Per Match
+                  - MAX_CREDIT_LIMIT = Max credit limit.
+                  - INVALID_PRESET = Preset value must be in Upline's min max range
+                enum:
+                  - INVALID_USERNAME
+                  - INVALID_PASSWORD
+                  - FIRSTNAME_EXCEED_100_CHAR
+                  - LASTNAME_EXCEED_100_CHAR
+                  - INVALID_ODDS_GROUP
+                  - INVALID_COMMISSION
+                  - ACCOUNT_CREATION_LIMIT_REACHED
+                  - PERMISSION_DENIED
+                  - CREDIT_EXCEEDS_MEMBER
+                  - SYSTEM_SECURITY_BLOCK_BALANCE
+                  - MIN_BET_EXCEEDS_MAX_BET
+                  - MAX_BET_EXCEEDS_MAX_PER_MATCH
+                  - INPLAY_MAX_BET_EXCEEDS_MAX_PER_MATCH
+                  - INPLAY_MIN_BET_EXCEEDS_MAX_BET
+                  - API_MIN_BET_EXCEEDS_MAX_BET
+                  - API_MAX_BET_EXCEEDS_MAX_PER_MATCH
+                  - MIN_BET_LESS_THAN_UPLINE
+                  - MAX_BET_EXCEEDS_UPLINE
+                  - MAX_PER_MATCH_EXCEEDS_UPLINE
+                  - MAX_CREDIT_LIMIT
+                  - INVALID_PRESET
+              errorCode:
+                type: string
+                description: Error code.
+                enum:
+                  - INVALID_REQUEST_DATA
+            description: ''
+        '401':
+          description: Unauthorized
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                description: Identifier representing the type of error that occurred.
+              message:
+                type: string
+                description: Description of the error.
+            description: Contains details of an error that was encountered.
+        '403':
+          description: Forbidden
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                description: Identifier representing the type of error that occurred.
+              message:
+                type: string
+                description: Description of the error.
+            description: Contains details of an error that was encountered.
+        '500':
+          description: InternalServerError
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: ERROR
+                description: 'If processing catch exception, the status must be reported as ERROR.'
                 enum:
                   - ERROR
 securityDefinitions:
