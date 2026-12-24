@@ -6035,6 +6035,80 @@ paths:
             Only populated if compare = TIMEFRAME
 
             Default: null if not provided.
+        - name: searchBy
+          in: query
+          required: false
+          type: string
+          enum:
+            - REGULAR
+            - EXACT
+          default: REGULAR
+        - name: liveStatus
+          in: query
+          required: false
+          type: string
+          enum:
+            - ALL
+            - LIVE
+            - NON-LIVE
+          default: ALL
+        - name: wagerType
+          in: query
+          required: false
+          type: string
+          enum:
+            - ALL
+            - 1X2
+            - MONEYLINE
+            - HANDICAP
+            - OVERUNDER
+            - HOMETOTAL
+            - AWAYTOTAL
+            - SPECIAL
+            - MIXPARLAY
+            - TEASER
+            - MANUAL
+          default: ALL
+        - name: source
+          in: query
+          required: false
+          type: string
+          enum:
+            - ALL
+            - DESKTOP
+            - MOBILE
+            - API
+            - B2BAPI
+            - SYSTEM
+            - UNKNOWN
+          default: ALL
+        - name: showAllLevels
+          in: query
+          required: false
+          type: boolean
+          default: false
+        - name: showTotalEvents
+          in: query
+          required: false
+          type: boolean
+          default: false
+        - name: sport
+          in: query
+          required: false
+          type: string
+          description: 'Follow Desktop Reporting. Use sport string mapped to the desktop sportGroup. If omitted, defaults to ALL.'
+          enum:
+            - ALL
+            - SOCCER
+            - BASKETBALL
+            - BASEBALL
+            - FOOTBALL
+            - TENNIS
+            - ESPORTS
+            - PARLAY
+            - TEASERS
+            - OTHERS
+          default: ALL
         - name: pageSize
           in: query
           description: |-
@@ -6147,6 +6221,11 @@ paths:
                         - SYSTEM
                         - UNKNOWN
                       description: Bet Placement Source
+                    totalEvent:
+                      type: integer
+                      format: int64
+                      x-nullable: true
+                      description: Actual event count when showTotalEvents is true; null when false or omitted.
                     totalWager:
                       type: integer
                       description: Wager count
@@ -6206,6 +6285,7 @@ paths:
                   live: ALL
                   wagerType: ALL
                   source: ALL
+                  totalEvent: null
                   totalWager: 2
                   turnover: 45
                   volume: 41.73
