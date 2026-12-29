@@ -5447,6 +5447,18 @@ paths:
             To fetch next page, value to toRecord+1
           required: false
           type: integer
+        - name: timezone
+          in: query
+          description: |-
+            Specifies the timezone used to retrieve report data.
+
+            The value must be in the authenticated user's allowed timezone list.
+            If omitted, the first timezone in that list is used.
+          required: false
+          type: string
+          enum:
+            - '-04:00'
+            - '-08:00'
       responses:
         '200':
           description: OK
@@ -5718,6 +5730,18 @@ paths:
             To fetch next page, value to toRecord+1
           required: false
           type: integer
+        - name: timezone
+          in: query
+          description: |-
+            Specifies the timezone used to retrieve report data.
+
+            The value must be in the authenticated user's allowed timezone list.
+            If omitted, the first timezone in that list is used.
+          required: false
+          type: string
+          enum:
+            - '-04:00'
+            - '-08:00'
       responses:
         '200':
           description: OK
