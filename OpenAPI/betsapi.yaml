@@ -7,7 +7,7 @@ info:
   
     # Authentication 
     
-    API uses HTTP Basic access authentication.You need to send Authorization HTTP Request header:  
+    The API uses HTTP Basic Authentication over HTTPS. You need to include the Authorization header in every HTTPS request:
     
     `Authorization: Basic <Base64 value of UTF-8 encoded "username:password">`
     
