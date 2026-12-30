@@ -6629,10 +6629,8 @@ paths:
                   MAX_PER_MATCH_EXCEEDS_UPLINE = Pregame maximum bet per match exceeds the upline maximum bet per match.  
                   INPLAY_MIN_BET_LESS_THAN_UPLINE = Inplay minimum bet is less than the upline minimum bet.  
                   INPLAY_MAX_BET_EXCEEDS_UPLINE = Inplay maximum bet exceeds the upline maximum bet.  
-                  INPLAY_MAX_PER_MATCH_EXCEEDS_UPLINE = Inplay maximum bet per match exceeds the upline maximum bet per match.  
                   API_MIN_BET_LESS_THAN_UPLINE = API minimum bet is less than the upline minimum bet.  
                   API_MAX_BET_EXCEEDS_UPLINE = API maximum bet exceeds the upline maximum bet.  
-                  API_MAX_PER_MATCH_EXCEEDS_UPLINE = API maximum bet per match exceeds the upline maximum bet per match.  
                   INVALID_MIN_POS = Minimum position taking is not valid.  
                   INVALID_MAX_POS = Maximum position taking is not valid.  
                   INVALID_POSITION_TAKING_SELECTION = Specify exactly one of preset position taking and extra position taking.  
@@ -6665,10 +6663,8 @@ paths:
                   - MAX_PER_MATCH_EXCEEDS_UPLINE
                   - INPLAY_MIN_BET_LESS_THAN_UPLINE
                   - INPLAY_MAX_BET_EXCEEDS_UPLINE
-                  - INPLAY_MAX_PER_MATCH_EXCEEDS_UPLINE
                   - API_MIN_BET_LESS_THAN_UPLINE
                   - API_MAX_BET_EXCEEDS_UPLINE
-                  - API_MAX_PER_MATCH_EXCEEDS_UPLINE
                   - INVALID_MIN_POS
                   - INVALID_MAX_POS
                   - INVALID_POSITION_TAKING_SELECTION
